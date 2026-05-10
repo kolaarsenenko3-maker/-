@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMICI - Ресторан італійської кухні</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' font-weight='bold' fill='%23d4af37'>🍝</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #d4af37;
+            --secondary-color: #1a1a1a;
+            --accent-color: #8b0000;
+            --light-bg: #f5f5f5;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* ===== НАВІГАЦІЯ ===== */
+        nav {
+            background-color: var(--secondary-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav .logo {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary-color);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1rem;
+            border-left: 1px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--white);
+            padding: 5px 12px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .lang-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: 0.3s;
+        }
+
+        /* ===== HERO СЕКЦІЯ ===== */
+        .hero {
+            background: linear-gradient(135deg, #2c1810 0%, #1a1a1a 50%, #0f0f0f 100%);
+            position: relative;
+            overflow: hidden;
+            color: var(--white);
+            text-align: center;
+            padding: 150px 2rem;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: fadeInDown 1s ease-out;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #999;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero .btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+        }
+
+        .hero .btn-secondary:hover {
+            background-color: var(--primary-color);
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 900px;
+        }
+
+        .feature {
+            background-color: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .feature:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== СЕКЦІЇ ===== */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        section .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* ===== ПРО НАС ===== */
+        #about {
+            background-color: var(--light-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            background-color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== МЕНЮ ===== */
+        #menu {
+            background-color: var(--white);
+        }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            background-color: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary-color);
+            overflow: hidden;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover .menu-item-image {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item .price {
+            color: var(--accent-color);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0.8rem 0;
+        }
+
+        .menu-item .description {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0.5rem 0;
+        }
+
+        .menu-item .category {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 0.5rem 0;
+        }
+
+        .add-to-order-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .add-to-order-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        /* ===== ГАЛЕРЕЯ ===== */
+        #gallery {
+            background-color: var(--light-bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(212, 175, 55, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* ===== ВІДГУКИ ===== */
+        #reviews {
+            background-color: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background-color: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 3px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .review-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .review-rating {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-text {
+            color: #666;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* ===== ЗАМОВЛЕННЯ ===== */
+        #booking {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        #booking h2 {
+            color: var(--primary-color);
+        }
+
+        .booking-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .booking-tab {
+            padding: 12px 30px;
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--white);
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .booking-tab.active {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .booking-tab:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .booking-content {
+            display: none;
+        }
+
+        .booking-content.active {
+            display: block;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--primary-color);
+            background-color: rgba(255,255,255,0.1);
+            color: var(--white);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .order-items {
+            background-color: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-name {
+            color: var(--primary-color);
+        }
+
+        .order-item-price {
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .order-item-remove {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            margin-left: 1rem;
+            font-weight: bold;
+        }
+
+        .order-total {
+            text-align: right;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--primary-color);
+            font-weight: bold;
+        }
+
+        .booking-submit {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .booking-submit:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .form-message.success {
+            background-color: #4CAF50;
+            color: white;
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: #f44336;
+            color: white;
+            display: block;
+        }
+
+        /* ===== КОНТАКТИ ===== */
+        #contacts {
+            background-color: var(--light-bg);
+        }
+
+        .contacts-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item strong {
+            color: var(--secondary-color);
+        }
+
+        .contact-item a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .map {
+            background-color: #e0e0e0;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        /* ===== QR МОДАЛЬ ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s;
+            text-align: center;
+        }
+
+        .modal-close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            clear: both;
+        }
+
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 1.5rem;
+            background-color: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .modal-btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ===== АНІМАЦІЇ ===== */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== АДАПТИВНІСТЬ ===== */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: var(--secondary-color);
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .lang-switcher {
+                border-left: none;
+                padding-left: 0;
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-content {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero .btn {
+                width: 100%;
+            }
+
+            .booking-tabs {
+                flex-direction: column;
+            }
+
+            .booking-tab {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 100px 1rem;
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero::before,
+            .hero::after {
+                width: 250px;
+                height: 250px;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-filters {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 50% auto;
+                max-width: 90%;
+            }
+
+            .qr-code {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== НАВІГАЦІЯ ===== -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">🍝 AMICI</a>
+            <ul id="navMenu">
+                <li><a href="#hero" class="nav-link active" data-uk="Головна" data-en="Home">Головна</a></li>
+                <li><a href="#about" class="nav-link" data-uk="Про нас" data-en="About">Про нас</a></li>
+                <li><a href="#menu" class="nav-link" data-uk="Меню" data-en="Menu">Меню</a></li>
+                <li><a href="#gallery" class="nav-link" data-uk="Галерея" data-en="Gallery">Галерея</a></li>
+                <li><a href="#reviews" class="nav-link" data-uk="Відгуки" data-en="Reviews">Відгуки</a></li>
+                <li><a href="#booking" class="nav-link" data-uk="Замовлення" data-en="Order">Замовлення</a></li>
+                <li><a href="#contacts" class="nav-link" data-uk="Контакти" data-en="Contacts">Контакти</a></li>
+                <li><a href="#" class="nav-link" id="qrMenuBtn" data-uk="QR Меню" data-en="QR Menu">QR Меню</a></li>
+            </ul>
+            <div class="lang-switcher">
+                <button class="lang-btn active" id="langUk" data-lang="uk">🇺🇦 UK</button>
+                <button class="lang-btn" id="langEn" data-lang="en">🇬🇧 EN</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>AMICI</h1>
+            <p class="hero-subtitle" data-uk="Друзі через їжу" data-en="Friends Through Food">Друзі через їжу</p>
+            <p data-uk="Справжня італійська кухня в серці Києва" data-en="Real Italian cuisine in the heart of Kyiv">Справжня італійська кухня в серці Києва</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn" data-uk="Замовити зараз" data-en="Order Now">Замовити зараз</a>
+                <a href="#menu" class="btn btn-secondary" data-uk="Переглянути меню" data-en="View Menu">Переглянути меню</a>
+            </div>
+
+            <div class="hero-features">
+                <div class="feature">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3 data-uk="Професійні шефи" data-en="Professional Chefs">Професійні шефи</h3>
+                    <p data-uk="Досвідчені кулінари з Італії" data-en="Experienced culinary experts from Italy">Досвідчені кулінари з Італії</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🇮🇹</div>
+                    <h3 data-uk="Справжні інгредієнти" data-en="Authentic Ingredients">Справжні інгредієнти</h3>
+                    <p data-uk="Імпортовано прямо з Італії" data-en="Imported directly from Italy">Імпортовано прямо з Італії</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚗</div>
+                    <h3 data-uk="Швидка доставка" data-en="Fast Delivery">Швидка доставка</h3>
+                    <p data-uk="30 хвилин або дарма" data-en="30 minutes or free">30 хвилин або дарма</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⭐</div>
+                    <h3 data-uk="5 зірок рейтинг" data-en="5 Star Rating">5 зірок рейтинг</h3>
+                    <p data-uk="Найвищі оцінки гостей" data-en="Highest guest ratings">Найвищі оцінки гостей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ПРО НАС ===== -->
+    <section id="about">
+        <div class="container">
+            <h2 data-uk="Про нас" data-en="About Us">Про нас</h2>
+            <p class="subtitle" data-uk="Відкрийте для себе справжній смак Італії" data-en="Discover the true taste of Italy">Відкрийте для себе справжній смак Італії</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p data-uk="Ресторан AMICI був відкритий з метою донести справжній італійський смак до нашого міста. Наша команда складається з досвідчених шефів, які навчалися в найкращих ресторанах Італії." data-en="Restaurant AMICI was opened to bring authentic Italian taste to our city. Our team consists of experienced chefs trained in the best restaurants in Italy.">Ресторан AMICI був відкритий з метою донести справжній італійський смак до нашого міста. Наша команда складається з досвідчених шефів, які навчалися в найкращих ресторанах Італії.</p>
+                    <p data-uk="Ми використовуємо тільки найсвіжіші інгредієнти, імпортовані напряму з Італії. Кожна страва готується з любов'ю і дотриманням традиційних рецептів." data-en="We use only the freshest ingredients imported directly from Italy. Each dish is prepared with love and adherence to traditional recipes.">Ми використовуємо тільки найсвіжіші інгредієнти, імпортовані напряму з Італії. Кожна страва готується з любов'ю і дотриманням традиційних рецептів.</p>
+                    <p data-uk="Наша місія — створити незабутній кулінарний досвід для кожного гостя. Ми вітаємо вас у нашому родинному ресторані!" data-en="Our mission is to create an unforgettable culinary experience for every guest. We welcome you to our family restaurant!">Наша місія — створити незабутній кулінарний досвід для кожного гостя. Ми вітаємо вас у нашому родинному ресторані!</p>
+                </div>
+                
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">11+</div>
+                        <div class="stat-label" data-uk="Років досвіду" data-en="Years of Experience">Років досвіду</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label" data-uk="Страв на меню" data-en="Dishes on Menu">Страв на меню</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label" data-uk="Задоволених гостей" data-en="Happy Guests">Задоволених гостей</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5★</div>
+                        <div class="stat-label" data-uk="Рейтинг" data-en="Rating">Рейтинг</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== МЕНЮ ===== -->
+    <section id="menu">
+        <div class="container">
+            <h2 data-uk="Наше меню" data-en="Our Menu">Наше меню</h2>
+            <p class="subtitle" data-uk="Смачні страви від наших шефів" data-en="Delicious dishes from our chefs">Смачні страви від наших шефів</p>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all" data-uk="Усі" data-en="All">Усі</button>
+                <button class="filter-btn" data-filter="pasta" data-uk="Макаронні вироби" data-en="Pasta">Макаронні вироби</button>
+                <button class="filter-btn" data-filter="pizza" data-uk="Піца" data-en="Pizza">Піца</button>
+                <button class="filter-btn" data-filter="meat" data-uk="М'ясо" data-en="Meat">М'ясо</button>
+                <button class="filter-btn" data-filter="dessert" data-uk="Десерти" data-en="Desserts">Десерти</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Меню елементи генеруються JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ГАЛЕРЕЯ ===== -->
+    <section id="gallery">
+        <div class="container">
+            <h2 data-uk="Галерея" data-en="Gallery">Галерея</h2>
+            <p class="subtitle" data-uk="Насолоджуйтеся красою нашого ресторану" data-en="Enjoy the beauty of our restaurant">Насолоджуйтеся красою нашого ресторану</p>
+            
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Галерея елементи генеруються JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ВІДГУКИ ===== -->
+    <section id="reviews">
+        <div class="container">
+            <h2 data-uk="Відгуки гостей" data-en="Guest Reviews">Відгуки гостей</h2>
+            <p class="subtitle" data-uk="Що кажуть про нас наші гості" data-en="What our guests say about us">Що кажуть про нас наші гості</p>
+            
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Відгуки генеруються JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ЗАМОВЛЕННЯ ===== -->
+    <section id="booking">
+        <div class="container">
+            <h2 data-uk="Замовити" data-en="Order">Замовити</h2>
+            <p class="subtitle" data-uk="Виберіть зручний спосіб замовлення" data-en="Choose convenient ordering method">Виберіть зручний спосіб замовлення</p>
+            
+            <div class="booking-tabs">
+                <button class="booking-tab active" data-tab="table" data-uk="Бронювання столика" data-en="Table Reservation">Бронювання столика</button>
+                <button class="booking-tab" data-tab="takeaway" data-uk="Замовити з собою" data-en="Takeaway">Замовити з собою</button>
+            </div>
+
+            <!-- ВКЛАДКА: БРОНЮВАННЯ СТОЛИКА -->
+            <div id="table" class="booking-content active">
+                <form class="booking-form" id="bookingTableForm">
+                    <div class="form-group">
+                        <label for="name-table" data-uk="Ім'я" data-en="Name">Ім'я</label>
+                        <input type="text" id="name-table" name="name" required placeholder="Ваше ім'я" data-uk-placeholder="Ваше ім'я" data-en-placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone-table" data-uk="Телефон" data-en="Phone">Телефон</label>
+                        <input type="tel" id="phone-table" name="phone" required placeholder="+380 (XX) XXX-XXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-table" data-uk="Email" data-en="Email">Email</label>
+                        <input type="email" id="email-table" name="email" placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-table" data-uk="Дата" data-en="Date">Дата</label>
+                        <input type="date" id="date-table" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time-table" data-uk="Час" data-en="Time">Час</label>
+                        <select id="time-table" name="time" required>
+                            <option value="">-- Виберіть час --</option>
+                            <option value="11:00">11:00</option>
+                            <option value="11:30">11:30</option>
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="13:30">13:30</option>
+                            <option value="14:00">14:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="18:30">18:30</option>
+                            <option value="19:00">19:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                            <option value="20:30">20:30</option>
+                            <option value="21:00">21:00</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests-table" data-uk="Кількість гостей" data-en="Number of Guests">Кількість гостей</label>
+                        <select id="guests-table" name="guests" required>
+                            <option value="">-- Виберіть кількість --</option>
+                            <option value="1" data-uk="1 особа" data-en="1 person">1 особа</option>
+                            <option value="2" data-uk="2 особи" data-en="2 persons">2 особи</option>
+                            <option value="3" data-uk="3 особи" data-en="3 persons">3 особи</option>
+                            <option value="4" data-uk="4 особи" data-en="4 persons">4 особи</option>
+                            <option value="5" data-uk="5 осіб" data-en="5 persons">5 осіб</option>
+                            <option value="6" data-uk="6 осіб" data-en="6 persons">6 осіб</option>
+                            <option value="7" data-uk="7 осіб" data-en="7 persons">7 осіб</option>
+                            <option value="8" data-uk="8 осіб" data-en="8 persons">8 осіб</option>
+                            <option value="9" data-uk="9 осіб" data-en="9 persons">9 осіб</option>
+                            <option value="10" data-uk="10+ осіб" data-en="10+ persons">10+ осіб</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message-table" data-uk="Спеціальні побажання" data-en="Special Requests">Спеціальні побажання</label>
+                        <textarea id="message-table" name="message" placeholder="Розкажіть про ваші побажання..." data-uk-placeholder="Розкажіть про ваші побажання..." data-en-placeholder="Tell us your preferences..."></textarea>
+                    </div>
+
+                    <button type="submit" class="booking-submit" data-uk="Забронювати" data-en="Reserve">Забронювати</button>
+                    <div class="form-message" id="formMessageTable"></div>
+                </form>
+            </div>
+
+            <!-- ВКЛАДКА: ЗАМОВИТИ З СОБОЮ -->
+            <div id="takeaway" class="booking-content">
+                <form class="booking-form" id="bookingTakeawayForm">
+                    <div class="form-group">
+                        <label for="name-takeaway" data-uk="Ім'я" data-en="Name">Ім'я</label>
+                        <input type="text" id="name-takeaway" name="name" required placeholder="Ваше ім'я" data-uk-placeholder="Ваше ім'я" data-en-placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone-takeaway" data-uk="Телефон" data-en="Phone">Телефон</label>
+                        <input type="tel" id="phone-takeaway" name="phone" required placeholder="+380 (XX) XXX-XXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email-takeaway" data-uk="Email" data-en="Email">Email</label>
+                        <input type="email" id="email-takeaway" name="email" placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date-takeaway" data-uk="Дата доставки" data-en="Delivery Date">Дата доставки</label>
+                        <input type="date" id="date-takeaway" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time-takeaway" data-uk="Час доставки" data-en="Delivery Time">Час доставки</label>
+                        <select id="time-takeaway" name="time" required>
+                            <option value="">-- Виберіть час --</option>
+                            <option value="11:00">11:00</option>
+                            <option value="11:30">11:30</option>
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="13:30">13:30</option>
+                            <option value="14:00">14:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="18:30">18:30</option>
+                            <option value="19:00">19:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                            <option value="20:30">20:30</option>
+                            <option value="21:00">21:00</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address-takeaway" data-uk="Адреса доставки" data-en="Delivery Address">Адреса доставки</label>
+                        <input type="text" id="address-takeaway" name="address" required placeholder="вулиця, дом, кв." data-uk-placeholder="вулиця, дом, кв." data-en-placeholder="street, building, apartment">
+                    </div>
+
+                    <div class="form-group">
+                        <label data-uk="Ваше замовлення" data-en="Your Order">Ваше замовлення</label>
+                        <div class="order-items" id="orderItems">
+                            <p style="color: rgba(255,255,255,0.6); text-align: center;" data-uk="Немає страв в замовленні" data-en="No dishes in order">Немає страв в замовленні</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message-takeaway" data-uk="Спеціальні побажання" data-en="Special Requests">Спеціальні побажання</label>
+                        <textarea id="message-takeaway" name="message" placeholder="Розкажіть про ваші побажання..." data-uk-placeholder="Розкажіть про ваші побажання..." data-en-placeholder="Tell us your preferences..."></textarea>
+                    </div>
+
+                    <button type="submit" class="booking-submit" id="submitTakeaway" data-uk="Оформити замовлення" data-en="Place Order">Оформити замовлення</button>
+                    <div class="form-message" id="formMessageTakeaway"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КОНТАКТИ ===== -->
+    <section id="contacts">
+        <div class="container">
+            <h2 data-uk="Контакти" data-en="Contacts">Контакти</h2>
+            <p class="subtitle" data-uk="Зв'яжіться з нами" data-en="Get in Touch">Зв'яжіться з нами</p>
+            
+            <div class="contacts-content">
+                <div class="contact-info">
+                    <h3 data-uk="📍 Адреса" data-en="📍 Address">📍 Адреса</h3>
+                    <div class="contact-item">
+                        <strong>вул. Івана Франка, 125</strong><br>
+                        м. Київ, 02000, Україна
+                    </div>
+
+                    <h3 style="margin-top: 2rem;" data-uk="📞 Контакти" data-en="📞 Contacts">📞 Контакти</h3>
+                    <div class="contact-item">
+                        <span data-uk="Телефон:" data-en="Phone:">Телефон:</span> <a href="tel:+380508934765">+380 (50) 893-47-65</a>
+                    </div>
+                    <div class="contact-item">
+                        <span data-uk="Email:" data-en="Email:">Email:</span> <a href="mailto:info@amici.ua">info@amici.ua</a>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;" data-uk="⏰ Час роботи" data-en="⏰ Working Hours">⏰ Час роботи</h3>
+                    <div class="contact-item">
+                        <span data-uk="Пн-Чт:" data-en="Mon-Thu:">Пн-Чт:</span> 11:00 - 23:00<br>
+                        <span data-uk="Пт-Сб:" data-en="Fri-Sat:">Пт-Сб:</span> 11:00 - 24:00<br>
+                        <span data-uk="Нд:" data-en="Sun:">Нд:</span> 11:00 - 22:00
+                    </div>
+                </div>
+
+                <div>
+                    <div class="map">
+                        <iframe width="100%" height="300" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2541.1234567890!2d30.4987!3d50.4501!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4cde7a4146621%3A0x1234567890abcdef!2sIvana%20Franka%20St%2C%20125%2C%20Kyiv!5e0!3m2!1sen!2sua!4v1234567890" style="border:none; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p data-uk="© 2026 Ресторан AMICI. Всі права захищені." data-en="© 2026 Restaurant AMICI. All rights reserved.">© 2026 Ресторан AMICI. Всі права захищені.</p>
+            <div class="social-links">
+                <a href="#" target="_blank">Facebook</a>
+                <a href="#" target="_blank">Instagram</a>
+                <a href="#" target="_blank">WhatsApp</a>
+            </div>
+            <p data-uk="Розроблено з ❤️ для гурманів" data-en="Developed with ❤️ for gourmets">Розроблено з ❤️ для гурманів</p>
+        </div>
+    </footer>
+
+    <!-- ===== QR МОДАЛЬ ===== -->
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 data-uk="QR Меню" data-en="QR Menu">QR Меню</h2>
+            <p style="color: #666; margin-bottom: 1.5rem;" data-uk="Сканируй QR код своїм телефоном" data-en="Scan QR code with your phone">Сканируй QR код своїм телефоном</p>
+            <canvas id="qrCode" class="qr-code"></canvas>
+            <button class="modal-btn" id="downloadQr" data-uk="Завантажити QR" data-en="Download QR">Завантажити QR</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // ===== ПЕРЕКЛАДИ =====
+        const translations = {
+            uk: {
+                "Головна": "Головна",
+                "Про нас": "Про нас",
+                "Меню": "Меню",
+                "Галерея": "Галерея",
+                "Відгуки": "Відгуки",
+                "Замовлення": "Замовлення",
+                "Контакти": "Контакти",
+                "QR Меню": "QR Меню"
+            },
+            en: {
+                "Головна": "Home",
+                "Про нас": "About",
+                "Меню": "Menu",
+                "Галерея": "Gallery",
+                "Відгуки": "Reviews",
+                "Замовлення": "Order",
+                "Контакти": "Contacts",
+                "QR Меню": "QR Menu"
+            }
+        };
+
+        // ===== МЕНЮ ДАНІ =====
+        const menuItems = [
+            { id: 1, name: { uk: "Паста Карбонара", en: "Pasta Carbonara" }, category: "pasta", description: { uk: "Класична римська паста з беконом, яйцем і пармезаном", en: "Classic Roman pasta with bacon, egg and parmesan" }, price: "185 грн", image: "https://images.unsplash.com/photo-1612874742237-6526221fcf10?w=400&h=300&fit=crop" },
+            { id: 2, name: { uk: "Паста Болоньєзе", en: "Pasta Bolognese" }, category: "pasta", description: { uk: "М'ясна паста з помідорним соусом та спеціями", en: "Meat pasta with tomato sauce and spices" }, price: "185 грн", image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop" },
+            { id: 3, name: { uk: "Лазанья", en: "Lasagna" }, category: "pasta", description: { uk: "Шарувата паста з м'ясом, соусом і сиром", en: "Layered pasta with meat, sauce and cheese" }, price: "185 грн", image: "https://images.unsplash.com/photo-1584897882627-5b8cfc6c5e1f?w=400&h=300&fit=crop" },
+            { id: 4, name: { uk: "Пеннеа ла Водка", en: "Penne alla Vodka" }, category: "pasta", description: { uk: "Пенне з вершневим соусом і томатами", en: "Penne with cream sauce and tomatoes" }, price: "185 грн", image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop" },
+            { id: 5, name: { uk: "Піца Маргарита", en: "Pizza Margherita" }, category: "pizza", description: { uk: "Класична піца з моцарелою, томатами і базиліком", en: "Classic pizza with mozzarella, tomatoes and basil" }, price: "185 грн", image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" },
+            { id: 6, name: { uk: "Піца Пепероні", en: "Pizza Pepperoni" }, category: "pizza", description: { uk: "Піца з пепероні, сиром і помідорами", en: "Pizza with pepperoni, cheese and tomatoes" }, price: "185 грн", image: "https://images.unsplash.com/photo-1628840042765-356cda07f4ee?w=400&h=300&fit=crop" },
+            { id: 7, name: { uk: "Піца Чотири сири", en: "Pizza Four Cheese" }, category: "pizza", description: { uk: "Піца з чотирма видами сиру", en: "Pizza with four types of cheese" }, price: "185 грн", image: "https://images.unsplash.com/photo-1565958011504-4b34f80b6d38?w=400&h=300&fit=crop" },
+            { id: 8, name: { uk: "Піца Морська", en: "Seafood Pizza" }, category: "pizza", description: { uk: "Піца з креветками, гребінцями та спеціями", en: "Pizza with shrimp, scallops and spices" }, price: "185 грн", image: "https://images.unsplash.com/photo-1584897882627-5b8cfc6c5e1f?w=400&h=300&fit=crop" },
+            { id: 9, name: { uk: "Стейк Рібай", en: "Ribeye Steak" }, category: "meat", description: { uk: "Мраморна яловичина з овочами гриль", en: "Marble beef with grilled vegetables" }, price: "185 грн", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" },
+            { id: 10, name: { uk: "Курка Парміджана", en: "Chicken Parmigiana" }, category: "meat", description: { uk: "Панірована курка з томатним соусом і сиром", en: "Breaded chicken with tomato sauce and cheese" }, price: "185 грн", image: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&h=300&fit=crop" },
+            { id: 11, name: { uk: "Тіраміс", en: "Tiramisu" }, category: "dessert", description: { uk: "Класичний італійський десерт з маскарпоне", en: "Classic Italian dessert with mascarpone" }, price: "185 грн", image: "https://images.unsplash.com/photo-1571115735066-03aaa9429d89?w=400&h=300&fit=crop" },
+            { id: 12, name: { uk: "Панна котта", en: "Panna Cotta" }, category: "dessert", description: { uk: "Ніжний сливковий десерт з ягідним соусом", en: "Tender cream dessert with berry sauce" }, price: "185 грн", image: "https://images.unsplash.com/photo-1488477181946-85a2ffc313e9?w=400&h=300&fit=crop" },
+            { id: 13, name: { uk: "Панеттоне", en: "Panettone" }, category: "dessert", description: { uk: "Традиційний різдвяний кекс з сухофруктами", en: "Traditional Christmas cake with dried fruits" }, price: "185 грн", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" }
+        ];
+
+        // ===== ГАЛЕРЕЯ ДАНІ =====
+        const galleryItems = [
+            { title: { uk: "Ресторан", en: "Restaurant" }, image: "https://images.unsplash.com/photo-1514432324607-2e467f4af445?w=400&h=300&fit=crop" },
+            { title: { uk: "Шеф-кухар", en: "Chef" }, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" },
+            { title: { uk: "Столики", en: "Tables" }, image: "https://images.unsplash.com/photo-1517457373614-b7152f800fd1?w=400&h=300&fit=crop" },
+            { title: { uk: "Кухня", en: "Kitchen" }, image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" },
+            { title: { uk: "Атмосфера", en: "Atmosphere" }, image: "https://images.unsplash.com/photo-1468276311594-df7cb65d8c50?w=400&h=300&fit=crop" },
+            { title: { uk: "Прибори", en: "Utensils" }, image: "https://images.unsplash.com/photo-1504674900949-f282b2cdc5f5?w=400&h=300&fit=crop" }
+        ];
+
+        // ===== ВІДГУКИ ДАНІ =====
+        const reviewsData = [
+            {
+                author: "Марія Петренко",
+                date: "2026-05-05",
+                rating: 5,
+                text: { uk: "Найкраща піца в Києві! Справжно італійська, зі свіжими інгредієнтами. Неймовірно смачна! Рекомендую всім своїм друзям.", en: "The best pizza in Kyiv! Truly Italian, with fresh ingredients. Incredibly delicious! I recommend to all my friends." }
+            },
+            {
+                author: "Іван Сидоренко",
+                date: "2026-05-03",
+                rating: 5,
+                text: { uk: "Сервіс та кухня на найвищому рівні. Персонал дуже привітний і уважний. Атмосфера чудова, буду приходити часто!", en: "Service and cuisine at the highest level. Staff is very friendly and attentive. Wonderful atmosphere, I will come often!" }
+            },
+            {
+                author: "Ольга Коваленко",
+                date: "2026-05-01",
+                rating: 5,
+                text: { uk: "Паста Карбонара розповідала мені про Італію! Автентичний смак, портальна кількість. Стійко рекомендую AMICI!", en: "Pasta Carbonara told me about Italy! Authentic taste, perfect portion. I highly recommend AMICI!" }
+            },
+            {
+                author: "Сергій Романов",
+                date: "2026-04-28",
+                rating: 5,
+                text: { uk: "Доставка швидка, їжа гарячою прибула. Смак відмінний. Один з кращих ресторанів в місті. Спасибі за гарне замовлення!", en: "Fast delivery, food arrived hot. Taste is excellent. One of the best restaurants in the city. Thanks for a great order!" }
+            },
+            {
+                author: "Анна Волкова",
+                date: "2026-04-25",
+                rating: 5,
+                text: { uk: "Святкували день народження. Все було розплановано і виконано на вищому рівні. Дякую AMICI за виняткову вечір!", en: "We celebrated a birthday. Everything was planned and executed at the highest level. Thank you AMICI for an exceptional evening!" }
+            },
+            {
+                author: "Дмитро Морозов",
+                date: "2026-04-22",
+                rating: 5,
+                text: { uk: "Екстраординарна кухня! Кожна страва — маленький шедевр. Ціна справедлива за якість. Бронюю столик знову!", en: "Extraordinary cuisine! Each dish is a little masterpiece. Price is fair for quality. Booking a table again!" }
+            }
+        ];
+
+        let currentLang = localStorage.getItem('language') || 'uk';
+        let takeawayOrder = [];
+
+        // ===== ЗМІНА МОВИ =====
+        function changeLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+            
+            document.querySelectorAll('[data-uk], [data-en]').forEach(el => {
+                const key = lang === 'uk' ? 'data-uk' : 'data-en';
+                const content = el.getAttribute(key);
+                if (content) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'OPTION') {
+                        el.placeholder = content;
+                    } else {
+                        el.textContent = content;
+                    }
+                }
+            });
+
+            document.getElementById('langUk').classList.toggle('active', lang === 'uk');
+            document.getElementById('langEn').classList.toggle('active', lang === 'en');
+
+            renderMenu();
+            renderGallery();
+            renderReviews();
+        }
+
+        document.getElementById('langUk').addEventListener('click', () => changeLang('uk'));
+        document.getElementById('langEn').addEventListener('click', () => changeLang('en'));
+
+        // ===== РЕНДЕР МЕНЮ =====
+        function renderMenu(filter = 'all') {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+
+            const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name[currentLang]}" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <h3>${item.name[currentLang]}</h3>
+                        <span class="category">${item.category}</span>
+                        <p class="description">${item.description[currentLang]}</p>
+                        <p class="price">${item.price}</p>
+                        <button class="add-to-order-btn" data-id="${item.id}" onclick="addToOrder(${item.id})">${currentLang === 'uk' ? 'Додати в замовлення' : 'Add to Order'}</button>
+                    </div>
+                `;
+                menuGrid.appendChild(menuItem);
+            });
+        }
+
+        // ===== РЕНДЕР ГАЛЕРЕЇ =====
+        function renderGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryGrid.innerHTML = '';
+
+            galleryItems.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title[currentLang]}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="gallery-overlay">${item.title[currentLang]}</div>
+                `;
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // ===== РЕНДЕР ВІДГУКІВ =====
+        function renderReviews() {
+            const reviewsGrid = document.getElementById('reviewsGrid');
+            reviewsGrid.innerHTML = '';
+
+            reviewsData.forEach(review => {
+                const initials = review.author.split(' ').map(n => n[0]).join('');
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card';
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <div class="review-avatar">${initials}</div>
+                        <div class="review-info">
+                            <h3>${review.author}</h3>
+                            <div class="review-date">${new Date(review.date).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-US')}</div>
+                        </div>
+                    </div>
+                    <div class="review-rating">${'⭐'.repeat(review.rating)}</div>
+                    <p class="review-text">"${review.text[currentLang]}"</p>
+                `;
+                reviewsGrid.appendChild(reviewCard);
+            });
+        }
+
+        // ===== ДОДАТИ В ЗАМОВЛЕННЯ =====
+        function addToOrder(itemId) {
+            const item = menuItems.find(m => m.id === itemId);
+            if (item) {
+                takeawayOrder.push({...item, orderId: Date.now() + Math.random()});
+                updateOrderDisplay();
+                alert(currentLang === 'uk' ? `${item.name[currentLang]} додано до замовлення!` : `${item.name[currentLang]} added to order!`);
+            }
+        }
+
+        // ===== ОНОВИТИ ВІДОБРАЖЕННЯ ЗАМОВЛЕННЯ =====
+        function updateOrderDisplay() {
+            const orderItems = document.getElementById('orderItems');
+            
+            if (takeawayOrder.length === 0) {
+                orderItems.innerHTML = `<p style="color: rgba(255,255,255,0.6); text-align: center;">${currentLang === 'uk' ? 'Немає страв в замовленні' : 'No dishes in order'}</p>`;
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            takeawayOrder.forEach((item, idx) => {
+                const price = parseInt(item.price);
+                total += price;
+                html += `
+                    <div class="order-item">
+                        <span class="order-item-name">${item.name[currentLang]}</span>
+                        <span class="order-item-price">${item.price}</span>
+                        <button class="order-item-remove" onclick="removeFromOrder(${idx})">${currentLang === 'uk' ? '✕' : '✕'}</button>
+                    </div>
+                `;
+            });
+
+            html += `<div class="order-total">${currentLang === 'uk' ? 'Разом:' : 'Total:'} ${total} грн</div>`;
+            orderItems.innerHTML = html;
+        }
+
+        // ===== ВИДАЛИТИ ЗІ ЗАМОВЛЕННЯ =====
+        function removeFromOrder(idx) {
+            takeawayOrder.splice(idx, 1);
+            updateOrderDisplay();
+        }
+
+        // ===== ФІЛЬТРАЦІЯ МЕНЮ =====
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMenu(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // ===== ВКЛАДКИ ЗАМОВЛЕННЯ =====
+        document.querySelectorAll('.booking-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.getAttribute('data-tab');
+                document.querySelectorAll('.booking-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.booking-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tabName).classList.add('active');
+                updateOrderDisplay();
+            });
+        });
+
+        // ===== ГАМБУРГЕР МЕНЮ =====
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== АКТИВНА НАВІГАЦІЯ =====
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== ФОРМА БРОНЮВАННЯ СТОЛИКА =====
+        document.getElementById('bookingTableForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name-table').value.trim();
+            const phone = document.getElementById('phone-table').value.trim();
+            const date = document.getElementById('date-table').value;
+            const time = document.getElementById('time-table').value;
+            const guests = document.getElementById('guests-table').value;
+
+            if (!name || !phone || !date || !time || !guests) {
+                showMessage('formMessageTable', currentLang === 'uk' ? 'Будь ласка, заповніть усі обов\'язкові поля!' : 'Please fill all required fields!', 'error');
+                return;
+            }
+
+            const selectedDate = new Date(date);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedDate < today) {
+                showMessage('formMessageTable', currentLang === 'uk' ? 'Будь ласка, виберіть дату в майбутньому!' : 'Please select a future date!', 'error');
+                return;
+            }
+
+            if (!/^\+?3?8?0[0-9]{9,}$/.test(phone.replace(/[\s()-]/g, ''))) {
+                showMessage('formMessageTable', currentLang === 'uk' ? 'Будь ласка, введіть коректний номер телефону!' : 'Please enter a valid phone number!', 'error');
+                return;
+            }
+
+            const booking = {
+                name,
+                phone,
+                date,
+                time,
+                guests,
+                type: 'table',
+                timestamp: new Date().toLocaleString('uk-UA')
+            };
+
+            let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            bookings.push(booking);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+
+            showMessage('formMessageTable', currentLang === 'uk' ? '✅ Дякуємо! Ваше бронювання прийнято. Ми скоро з вами зв\'яжемося!' : '✅ Thank you! Your reservation is accepted. We will contact you soon!', 'success');
+            this.reset();
+            document.getElementById('date-table').valueAsDate = new Date();
+        });
+
+        // ===== ФОРМА ЗАМОВЛЕННЯ З СОБОЮ =====
+        document.getElementById('bookingTakeawayForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name-takeaway').value.trim();
+            const phone = document.getElementById('phone-takeaway').value.trim();
+            const date = document.getElementById('date-takeaway').value;
+            const time = document.getElementById('time-takeaway').value;
+            const address = document.getElementById('address-takeaway').value.trim();
+
+            if (!name || !phone || !date || !time || !address) {
+                showMessage('formMessageTakeaway', currentLang === 'uk' ? 'Будь ласка, заповніть усі обов\'язкові поля!' : 'Please fill all required fields!', 'error');
+                return;
+            }
+
+            if (takeawayOrder.length === 0) {
+                showMessage('formMessageTakeaway', currentLang === 'uk' ? 'Будь ласка, додайте щонайменше одну страву!' : 'Please add at least one dish!', 'error');
+                return;
+            }
+
+            const selectedDate = new Date(date);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedDate < today) {
+                showMessage('formMessageTakeaway', currentLang === 'uk' ? 'Будь ласка, виберіть дату в майбутньому!' : 'Please select a future date!', 'error');
+                return;
+            }
+
+            if (!/^\+?3?8?0[0-9]{9,}$/.test(phone.replace(/[\s()-]/g, ''))) {
+                showMessage('formMessageTakeaway', currentLang === 'uk' ? 'Будь ласка, введіть коректний номер телефону!' : 'Please enter a valid phone number!', 'error');
+                return;
+            }
+
+            const order = {
+                name,
+                phone,
+                date,
+                time,
+                address,
+                items: takeawayOrder.map(i => ({ name: i.name[currentLang], price: i.price })),
+                type: 'takeaway',
+                timestamp: new Date().toLocaleString('uk-UA')
+            };
+
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            showMessage('formMessageTakeaway', currentLang === 'uk' ? '✅ Замовлення оформлено! Ми готуватимемо ваше замовлення.' : '✅ Order placed! We will prepare your order.', 'success');
+            this.reset();
+            document.getElementById('date-takeaway').valueAsDate = new Date();
+            takeawayOrder = [];
+            updateOrderDisplay();
+        });
+
+        function showMessage(elementId, text, type) {
+            const messageDiv = document.getElementById(elementId);
+            messageDiv.textContent = text;
+            messageDiv.className = `form-message ${type}`;
+            
+            setTimeout(() => {
+                messageDiv.className = 'form-message';
+            }, 5000);
+        }
+
+        // ===== QR КОД =====
+        const qrModal = document.getElementById('qrModal');
+        const qrMenuBtn = document.getElementById('qrMenuBtn');
+        const closeBtn = document.querySelector('.modal-close');
+
+        qrMenuBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            qrModal.style.display = 'block';
+            setTimeout(() => {
+                const qrContainer = document.getElementById('qrCode');
+                qrContainer.innerHTML = '';
+                new QRCode(qrContainer, {
+                    text: window.location.href + '#menu',
+                    width: 250,
+                    height: 250,
+                    colorDark: '#d4af37',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }, 100);
+        });
+
+        closeBtn.addEventListener('click', () => {
+            qrModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === qrModal) {
+                qrModal.style.display = 'none';
+            }
+        });
+
+        document.getElementById('downloadQr').addEventListener('click', () => {
+            const canvas = document.querySelector('canvas');
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL();
+            link.download = 'amici-menu-qr.png';
+            link.click();
+        });
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '#qrMenuBtn') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // ===== ІНІЦІАЛІЗАЦІЯ =====
+        changeLang(currentLang);
+        renderMenu();
+        renderGallery();
+        renderReviews();
+
+        const dateInput = document.getElementById('date-table');
+        const dateInputTakeaway = document.getElementById('date-takeaway');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInputTakeaway.setAttribute('min', today);
+    </script>
+</body>
+</html>
